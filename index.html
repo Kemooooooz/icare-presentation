@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>iCARE NET — مدخل ريادة الأعمال بالاقتصاد التشاركي</title>
+<style>
+  :root{
+    --bg:#171210; --text:#ffffff; --muted:#cfc4bb; --faint:#9a8d82;
+    --orange:#f26d16; --orange2:#f26d16; --amber:#f26d16;
+    --line:rgba(255,255,255,.14); --nav-h:56px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--text);overflow:hidden;
+    font-family:"Segoe UI",system-ui,-apple-system,Tahoma,Arial,sans-serif;font-weight:300;
+    -webkit-tap-highlight-color:transparent}
+  button,input{font:inherit}
+  button{cursor:pointer;background:none;border:none;color:inherit}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+  .num{font-variant-numeric:tabular-nums}
+
+  .deck{position:fixed;inset:0;height:100dvh;overflow:hidden;background:var(--bg)}
+  .progress{position:absolute;top:0;inset-inline:0;height:2px;background:rgba(255,255,255,.08);z-index:40}
+  .progress>i{display:block;height:100%;width:0;background:var(--orange);transition:width .45s ease}
+  .topbar{position:absolute;top:2px;left:0;right:0;z-index:35;display:flex;align-items:flex-start;
+    justify-content:flex-start;padding:22px clamp(20px,4.5vw,58px);pointer-events:none;direction:ltr}
+  .wordmark{font-weight:600;letter-spacing:.04em;font-size:1.05rem;color:#fff;line-height:1}
+  .wordmark b{color:#fff;font-weight:600}
+  .wordmark span{font-size:.52rem;font-weight:600;letter-spacing:.08em;writing-mode:vertical-rl;vertical-align:top}
+  .section-tag{display:none}
+
+  .slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;display:none;
+    padding:calc(70px + env(safe-area-inset-top,0px)) clamp(22px,6vw,84px)
+            calc(var(--nav-h) + 30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  .slide.active{display:block;animation:slide-in .4s ease both}
+  @keyframes slide-in{from{opacity:0}to{opacity:1}}
+  .slide-inner{max-width:900px;margin-left:auto;margin-right:0;min-height:100%;
+    display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.6vh,26px);text-align:right}
+  .slide.active .reveal{animation:rise .55s ease both;animation-delay:var(--d,0s)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .kicker{display:none}
+  h1,h2{margin:0;line-height:1.35;font-weight:300;text-wrap:balance}
+  h2{font-size:clamp(2rem,5.4vw,3.6rem)}
+  h2::before{content:"";display:block;width:44px;height:2px;background:var(--orange);margin:0 0 26px auto}
+  .accent{color:var(--orange)}
+  .lead{margin:0;color:var(--muted);font-size:clamp(1.05rem,2.4vw,1.3rem);line-height:1.9;font-weight:300;max-width:44ch;margin-left:auto}
+  .lead strong{color:var(--muted);font-weight:400}
+  .big-quote{margin:0;font-size:clamp(1.1rem,2.6vw,1.4rem);font-weight:300;line-height:1.9;color:var(--muted)}
+  .big-quote .accent{color:var(--orange)}
+  .source-note{color:var(--faint);font-size:.95rem;line-height:1.9;margin:0;font-weight:300}
+  .source-note strong{color:var(--muted);font-weight:400}
+
+  /* cover / closing — as original */
+  .cover{justify-content:flex-end;padding-bottom:6vh}
+  .cover .ring,.cover-line,.hint{display:none}
+  .cover-logo{font-size:clamp(2.8rem,8vw,5rem);font-weight:600;letter-spacing:.03em;line-height:1;direction:ltr;text-align:right}
+  .cover-logo b{color:#fff;font-weight:600}
+  .cover-logo .net{font-size:.3em;writing-mode:vertical-rl;vertical-align:top;letter-spacing:.1em}
+  .cover-sub{font-size:clamp(1.9rem,5vw,3.4rem);font-weight:300;line-height:1.5}
+  .closing{align-items:center;text-align:center;justify-content:center}
+  .closing .cover-logo{text-align:center}
+  .closing .cover-sub{font-size:clamp(1.7rem,4.6vw,3rem)}
+
+  /* plain blocks — no cards */
+  .cards{display:grid;gap:0}
+  .cards.c3{grid-template-columns:repeat(3,1fr);gap:clamp(18px,4vw,48px)}
+  .cards.c2{grid-template-columns:repeat(2,1fr);gap:clamp(18px,4vw,48px)}
+  .card{background:none;border:none;border-radius:0;padding:0;text-align:right}
+  .card h3{margin:0 0 8px;font-size:clamp(1.15rem,2.6vw,1.45rem);font-weight:400}
+  .card p{margin:0;color:var(--muted);line-height:1.9;font-size:clamp(1rem,2.3vw,1.15rem);font-weight:300}
+  .icon-badge{display:none}
+
+  .pillar{display:block}
+  .pillar-visual,.pillar-num{display:none}
+  .mega-num{font-size:clamp(3.6rem,11vw,7rem);font-weight:800;line-height:1.05;color:var(--orange);direction:ltr;text-align:right}
+  .mega-label{display:none}
+
+  .chips-row,.pill,.flow-arrow{display:none}
+  .price-card{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+  .price-card .amount{font-size:clamp(2.6rem,8vw,4.4rem);font-weight:800;color:var(--orange);line-height:1;direction:ltr}
+  .price-card p{margin:0;color:var(--muted);font-size:1.15rem;line-height:1.9;font-weight:300}
+  .screen-mock{max-width:none;background:none;border:none;border-radius:0;padding:0;box-shadow:none}
+  .screen-head{display:none}
+  .ripples,.route-svg{display:none}
+  .split{display:block}
+  .ions-logo{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;letter-spacing:.06em;direction:ltr;text-align:right;
+    background:linear-gradient(180deg,#d9c8ff,#7a4fd0 60%,#4b2a8f);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .blueorange{font-size:clamp(2rem,5.5vw,3.4rem);font-weight:700;direction:ltr;text-align:right;letter-spacing:.01em}
+  .blueorange .b{color:#2ea3d8}.blueorange .o{color:var(--orange)}
+
+  .stat-num{font-size:clamp(2.2rem,6.5vw,3.9rem);font-weight:800;color:#fff;line-height:1.15;direction:ltr;text-align:right}
+  .stat-card:first-child .stat-num{color:var(--orange)}
+  .stat-card p{margin-top:8px}
+
+  .steps{display:block}
+  .step{background:none;border:none;border-top:1px solid var(--line);border-radius:0;padding:16px 0}
+  .step:last-child{border-bottom:1px solid var(--line)}
+  .step::before{display:none}
+  .step h3{margin:0 0 4px;font-size:1.25rem;font-weight:400}
+  .step p{margin:0;color:var(--muted);line-height:1.9;font-weight:300}
+
+  .door{text-align:right;color:var(--text);width:100%;border-top:1px solid var(--line) !important;padding:18px 0 !important}
+  .door .go{margin-top:10px;color:var(--orange);font-weight:400;display:inline-flex;gap:8px;align-items:center}
+
+  /* calculators — plain table rows like original */
+  .calc{background:none;border:none;border-radius:0;padding:0;box-shadow:none;
+    display:flex;flex-direction:column;gap:18px}
+  .calc-focus{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
+  .calc-focus .focus-label{color:var(--muted);font-weight:300;font-size:1.1rem}
+  .calc-focus .focus-value{font-size:clamp(2.6rem,8.5vw,4.6rem);font-weight:800;color:var(--orange);line-height:1.05}
+  .calc-focus .focus-eq{color:var(--muted);font-size:1.1rem;font-weight:300}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:14px 44px}
+  .control{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .control-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .control-head label{font-weight:300;color:var(--muted);font-size:1rem}
+  .value-box{display:inline-flex;align-items:baseline;gap:4px;color:var(--orange);font-weight:700}
+  .value-box input{width:70px;background:none;border:none;border-bottom:1px solid var(--line);
+    color:#fff;font-weight:700;font-size:1.1rem;text-align:center;min-height:36px;padding:2px 0;
+    font-variant-numeric:tabular-nums;border-radius:0}
+  .value-box input:focus{outline:none;border-bottom-color:var(--orange)}
+  input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:0;direction:ltr}
+  input[type="range"]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--orange) var(--fill,50%),rgba(255,255,255,.18) var(--fill,50%))}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+    background:var(--orange);border:none;margin-top:-8px;cursor:pointer}
+  input[type="range"]::-moz-range-track{height:2px;background:rgba(255,255,255,.18)}
+  input[type="range"]::-moz-range-progress{height:2px;background:var(--orange)}
+  input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--orange);border:none;cursor:pointer}
+  .preset-row{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+  .preset-row .preset-label{color:var(--faint);font-weight:300;font-size:.92rem}
+  .chip{min-height:40px;padding:6px 2px;border-radius:0;background:none;color:var(--muted);
+    border:none;border-bottom:2px solid transparent;font-weight:400;font-size:1rem}
+  .chip:hover{color:#fff}
+  .chip.active{background:none;color:var(--orange);border-bottom-color:var(--orange);font-weight:700}
+  .outputs{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+  .output{background:none;border:none;border-top:1px solid var(--line);border-radius:0;
+    padding:12px 0;display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-width:0}
+  .output .o-label{color:var(--muted);font-size:.98rem;font-weight:300;line-height:1.6}
+  .output .o-value{font-size:clamp(1.2rem,3.4vw,1.7rem);font-weight:800;line-height:1.3;white-space:nowrap;color:#fff}
+  .output.hl .o-value{color:var(--orange)}
+  .o-value.pos{color:#fff}.o-value.neg{color:var(--orange)}
+  .disclaimer{display:flex;gap:10px;color:var(--faint);font-size:.92rem;line-height:1.85;margin:0;font-weight:300}
+  .disclaimer svg{display:none}
+
+  .stack-bar{display:flex;height:8px;overflow:hidden;direction:ltr}
+  .stack-bar>div{font-size:0;transition:width .35s ease}
+  .seg-fee{background:rgba(255,255,255,.35)}
+  .seg-pv{background:rgba(242,109,22,.45)}
+  .seg-net{background:var(--orange)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--muted);font-size:.95rem;font-weight:300}
+  .legend i{display:inline-block;width:10px;height:10px;margin-inline-end:7px;vertical-align:0}
+
+  .bar-rows{display:flex;flex-direction:column}
+  .bar-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;
+    background:none;border:none;border-top:1px solid var(--line);border-radius:0;padding:14px 0;
+    color:var(--text);text-align:right;min-height:52px}
+  .bar-row:last-child{border-bottom:1px solid var(--line)}
+  .bar-row .b-label{font-weight:300;color:var(--muted);font-size:1.05rem}
+  .bar-row .b-value{font-weight:800;font-size:clamp(1.3rem,3.6vw,1.9rem);text-align:left;direction:ltr}
+  .bar-row.active .b-label{color:var(--orange)}
+  .bar-track{display:none}
+
+  .gauge{height:4px;background:rgba(255,255,255,.15);position:relative;overflow:hidden;direction:ltr}
+  .gauge>i{display:block;height:100%;background:var(--orange);transition:width .4s ease}
+  .gauge-note{color:var(--muted);font-weight:300;line-height:1.9}
+  .gauge-note strong{color:var(--orange);font-weight:700}
+
+  .assump-list{display:block}
+  .assump{display:block;background:none;border:none;border-top:1px solid var(--line);border-radius:0;padding:15px 0}
+  .assump:last-child{border-bottom:1px solid var(--line)}
+  .assump svg{display:none}
+  .assump p{margin:0;color:var(--muted);line-height:1.9;font-size:1.08rem;font-weight:300}
+  .assump strong{color:#fff;font-weight:400}
+
+  /* nav — minimal text */
+  .navbar{position:absolute;bottom:0;inset-inline:0;z-index:40;display:flex;align-items:center;gap:8px;
+    padding:8px clamp(14px,3.5vw,40px) calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(transparent,rgba(23,18,16,.92) 45%)}
+  .nav-btn{min-height:44px;padding:8px 10px;border-radius:0;border:none;background:none;color:var(--muted);
+    font-weight:300;font-size:1rem;display:inline-flex;align-items:center;gap:7px}
+  .nav-btn:hover{color:#fff}
+  .nav-btn:disabled{opacity:.3;cursor:default}
+  .nav-btn.primary{background:none;color:var(--orange);font-weight:400}
+  .nav-btn svg{width:18px;height:18px;flex:none}
+  .navbar .spacer{flex:1}
+  .counter{color:var(--faint);font-weight:300;font-size:.98rem;direction:ltr;min-width:64px;text-align:center}
+  .counter b{color:var(--muted);font-weight:400}
+
+  .overview{position:absolute;inset:0;z-index:60;background:rgba(23,18,16,.98);overflow-y:auto;display:none;
+    padding:calc(22px + env(safe-area-inset-top,0px)) clamp(18px,4.5vw,58px)
+            calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .overview.open{display:block;animation:fade-in .3s ease both}
+  @keyframes fade-in{from{opacity:0}to{opacity:1}}
+  .overview-head{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:900px;margin:0 auto 18px}
+  .overview-head h2{font-size:1.7rem}
+  .overview-head h2::before{display:none}
+  .overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:0 36px;max-width:900px;margin:0 auto}
+  .ov-card{text-align:right;background:none;border:none;border-top:1px solid var(--line);border-radius:0;
+    padding:14px 0;color:var(--text);min-height:74px;display:flex;flex-direction:column;gap:5px}
+  .ov-card:hover .ov-title{color:var(--orange)}
+  .ov-card.current .ov-title{color:var(--orange)}
+  .ov-card .ov-num{color:var(--faint);font-weight:300;font-size:.88rem}
+  .ov-card .ov-title{font-weight:300;line-height:1.65;font-size:1.02rem}
+
+  @media (max-width:760px){
+    .cards.c3{grid-template-columns:1fr;gap:22px}
+    .controls{grid-template-columns:1fr;gap:10px}
+    .outputs{grid-template-columns:1fr}
+    .calc{gap:14px}
+    .calc-focus .focus-value{font-size:2.5rem}
+    .slide{padding-inline:24px}
+    .slide-inner{gap:14px}
+    .navbar{gap:4px;padding-inline:10px}
+    .nav-btn{padding:8px 7px;font-size:.95rem;gap:5px}
+    .nav-btn .btn-text{display:none}
+    .nav-btn.primary .btn-text,.nav-btn.prev .btn-text{display:inline}
+    .counter{min-width:52px}
+    .stat-card{display:flex;align-items:baseline;gap:20px}
+    .stat-card .stat-num{flex:none}
+    .cover{padding-bottom:10vh}
+  }
+  @media (max-width:430px){
+    .cards.c2{grid-template-columns:1fr;gap:0}
+    .overview-grid{grid-template-columns:1fr 1fr;gap:0 20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+  }
+  @media print{
+    body{overflow:visible}
+    .deck{position:static;height:auto;overflow:visible;background:var(--bg)}
+    .slide{position:static;display:block;overflow:visible;page-break-after:always;min-height:100vh}
+    .navbar,.topbar,.progress,.overview{display:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
+  <header class="topbar">
+    <div class="wordmark"><b>iCARE</b><span>NET</span></div>
+    <div class="section-tag" id="sectionTag"></div>
+  </header>
+
+  <!-- 1 · cover -->
+  <section class="slide" data-title="iCARE NET — مدخل ريادة الأعمال" data-section="البداية">
+    <div class="slide-inner cover">
+      <div class="ring reveal" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="88" stroke="rgba(255,160,77,.35)" stroke-width="2" stroke-dasharray="5 9"/>
+          <circle cx="100" cy="100" r="62" stroke="rgba(255,122,26,.55)" stroke-width="2.5"/>
+          <circle cx="100" cy="12" r="9" fill="#ff7a1a"/>
+          <circle cx="176" cy="144" r="7" fill="#ffc46b"/>
+          <circle cx="24" cy="144" r="7" fill="#ffa04d"/>
+          <path d="M100 62 L132 122 H68 Z" fill="rgba(255,122,26,.9)"/>
+        </svg>
+      </div>
+      <div class="cover-logo reveal" style="--d:.08s"><b>iCARE</b><span class="net">NET</span></div>
+      <div class="cover-line reveal" style="--d:.16s"></div>
+      <h1 class="cover-sub reveal" style="--d:.22s">مدخل ريادة الأعمال<br/>بالاقتصاد التشاركي</h1>
+      <p class="hint reveal" style="--d:.34s">اسحب للتنقل، أو استخدم الأسهم ومسافة &nbsp;·&nbsp; <kbd>O</kbd> نظرة عامة &nbsp;·&nbsp; <kbd>F</kbd> ملء الشاشة</p>
+    </div>
+  </section>
+
+  <!-- 2 · sharing value -->
+  <section class="slide" data-title="ريادة الأعمال تبدأ من مشاركة القيمة" data-section="الفكرة">
+    <div class="slide-inner">
+      <span class="kicker reveal">الفكرة</span>
+      <h2 class="reveal" style="--d:.06s">ريادة الأعمال تبدأ من <span class="accent">مشاركة القيمة</span></h2>
+      <div class="chips-row reveal" style="--d:.14s">
+        <span class="pill"><i></i>موارد</span><span class="flow-arrow" aria-hidden="true">+</span>
+        <span class="pill"><i></i>مهارات</span><span class="flow-arrow" aria-hidden="true">+</span>
+        <span class="pill"><i></i>خدمات</span>
+      </div>
+      <p class="lead reveal" style="--d:.22s">موارد ومهارات وخدمات <strong>تُشارك بدل أن تُحتكر</strong>، فيتحول التعلم إلى مشروع، والمشروع إلى قيمة للجميع.</p>
+    </div>
+  </section>
+
+  <!-- 3 · pillar 1 -->
+  <section class="slide" data-title="أولًا: بناء الإنسان" data-section="الركائز الثلاث">
+    <div class="slide-inner">
+      <div class="pillar">
+        <div>
+          <div class="pillar-num reveal" aria-hidden="true">01</div>
+          <h2 class="reveal" style="--d:.06s">أولًا: بناء <span class="accent">الإنسان</span></h2>
+          <p class="lead reveal" style="--d:.14s;margin-top:18px">تطوير وتدريب مستمر يصنع رائد أعمال واثقًا، قادرًا على القيادة والإنتاج.</p>
+        </div>
+        <div class="pillar-visual reveal" style="--d:.1s" aria-hidden="true">
+          <div class="halo"></div><div class="orbit"></div>
+          <div class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · pillar 2 -->
+  <section class="slide" data-title="ثانيًا: بناء المنظومة" data-section="الركائز الثلاث">
+    <div class="slide-inner">
+      <h2 class="reveal">ثانيًا: <span class="accent">بناء المنظومة</span></h2>
+      <div class="reveal" style="--d:.08s">
+        <div class="mega-num num"><span data-count="60000" data-suffix="+">0</span></div>
+        <div class="mega-label">ممثل مستقل</div>
+      </div>
+      <p class="lead reveal" style="--d:.16s">ممثل مستقل يعملون بروح الاقتصاد التشاركي.</p>
+    </div>
+  </section>
+
+  <!-- 5 · pillar 3 -->
+  <section class="slide" data-title="ثالثًا: بناء البيزنس" data-section="الركائز الثلاث">
+    <div class="slide-inner">
+      <div class="pillar">
+        <div>
+          <div class="pillar-num reveal" aria-hidden="true">03</div>
+          <h2 class="reveal" style="--d:.06s">ثالثًا: بناء <span class="accent">البيزنس</span></h2>
+          <p class="lead reveal" style="--d:.14s;margin-top:18px">منتجات وخدمات وفعاليات حقيقية، لكل منها سعر وقيمة <span class="ltr"><strong>PV</strong></span> واضحة.</p>
+        </div>
+        <div class="pillar-visual reveal" style="--d:.1s" aria-hidden="true">
+          <div class="halo"></div><div class="orbit"></div>
+          <div class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v1.5M3 13h18"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · entry -->
+  <section class="slide" data-title="المدخل إلى ريادة الأعمال" data-section="البداية العملية">
+    <div class="slide-inner">
+      <span class="kicker reveal">البداية العملية</span>
+      <h2 class="reveal" style="--d:.06s">المدخل إلى <span class="accent">ريادة الأعمال</span></h2>
+      <p class="lead reveal" style="--d:.14s">تتعلم ريادة الأعمال بممارستها داخل منظومة جاهزة، لا من الصفر وحدك.</p>
+      <div class="price-card reveal" style="--d:.22s">
+        <div class="amount num"><span data-count="10" data-suffix="$">0</span></div>
+        <p><strong style="color:var(--text)">عضوية بداية</strong><br/>تُجدَّد سنويًا</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · I-ONS -->
+  <section class="slide" data-title="I-ONS — منصة الفعاليات للتدريب والتطوير" data-section="المنصات">
+    <div class="slide-inner">
+      <div class="ions-logo reveal" aria-hidden="true">I-ONS</div>
+      <h2 class="reveal" style="--d:.06s">منصة الفعاليات<br/>للتدريب والتطوير</h2>
+      <p class="lead reveal" style="--d:.14s">التدريب والتطوير يبنيان الإنسان: مهارةٌ تنمو، وثقةٌ تُبنى، وقدرةٌ على الإنتاج. وإنسانٌ يتطوّر… مجتمعٌ يتقدّم.</p>
+    </div>
+  </section>
+
+  <!-- 8 · community -->
+  <section class="slide" data-title="المساهمة في بناء المجتمع" data-section="الأثر">
+    <div class="slide-inner">
+      <div class="split">
+        <div>
+          <span class="kicker reveal">الأثر</span>
+          <h2 class="reveal" style="--d:.06s;margin-top:14px">المساهمة في<br/>بناء <span class="accent">المجتمع</span></h2>
+          <p class="lead reveal" style="--d:.14s;margin-top:18px">كل مهارة تُنقل لغيرك، وكل فرصة تُفتح لإنسان، قيمة تعود على المجتمع كله وتكبر معه.</p>
+          <p class="big-quote reveal" style="--d:.22s;margin-top:18px">ريادة الأعمال الحقيقية <span class="accent">تترك أثرًا يتجاوز صاحبها.</span></p>
+        </div>
+        <div class="ripples reveal" style="--d:.12s" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <div class="heart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.8-9C.6 8.9 2.4 5 5.9 5c2 0 3.4 1.1 4.1 2.4h4C14.7 6.1 16.1 5 18.1 5c3.5 0 5.3 3.9 3.7 7-2.3 4.4-9.8 9-9.8 9Z" transform="scale(.92) translate(1,0)"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · BlueOrange -->
+  <section class="slide" data-title="BlueOrange — وكالة سفر وسياحة" data-section="المنصات">
+    <div class="slide-inner">
+      <span class="kicker reveal">المنصات</span>
+      <div class="blueorange reveal" aria-hidden="true"><span class="b">Blue</span><span class="o">orange</span></div>
+      <h2 class="reveal" style="--d:.06s">وكالة سفر وسياحة<br/><span class="accent">بروح ريادة الأعمال</span></h2>
+      <svg class="route-svg reveal" style="--d:.14s" viewBox="0 0 860 190" fill="none" aria-hidden="true">
+        <path d="M40 160 C 280 20, 580 20, 800 130" stroke="rgba(76,195,255,.65)" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+        <circle cx="40" cy="160" r="10" fill="#4cc3ff"/>
+        <circle cx="800" cy="130" r="10" fill="#ff7a1a"/>
+        <g transform="translate(415,38) rotate(8)" fill="#ffa04d">
+          <path d="M0 0 L58 14 L0 28 L14 14 Z"/>
+        </g>
+      </svg>
+      <p class="lead reveal" style="--d:.2s">بوابة الدخول إلى عالم السفر والسياحة، بخدمات <strong>حجز تذاكر ورحلات</strong> تصل الناس بوجهاتهم.</p>
+    </div>
+  </section>
+
+  <!-- 10 · host agencies -->
+  <section class="slide" data-title="وكالات السفر المضيفة" data-section="النموذج">
+    <div class="slide-inner">
+      <span class="kicker reveal">النموذج</span>
+      <h2 class="reveal" style="--d:.06s">وكالات السفر <span class="accent">المضيفة</span></h2>
+      <p class="lead reveal" style="--d:.12s">نموذج عالمي يعمل فيه رائد الأعمال تحت مظلة وكالة قائمة، دون بناء البنية من الصفر:</p>
+      <div class="steps reveal" style="--d:.2s">
+        <div class="step"><h3>أنظمة حجز</h3><p>جاهزة للعمل من أول يوم.</p></div>
+        <div class="step"><h3>علاقات موردين</h3><p>شبكة قائمة تخدم عملاءك.</p></div>
+        <div class="step"><h3>تدريب جاهز</h3><p>تتعلم وأنت تبني مشروعك.</p></div>
+      </div>
+      <p class="big-quote reveal" style="--d:.28s">تبدأ بخبرة المنظومة… <span class="accent">وتبني مشروعك الخاص.</span></p>
+    </div>
+  </section>
+
+  <!-- 11 · market -->
+  <section class="slide" data-title="سوق سفر ضخم… ويكبر" data-section="السوق">
+    <div class="slide-inner">
+      <span class="kicker reveal">السوق</span>
+      <h2 class="reveal" style="--d:.06s">سوق سفر ضخم… <span class="accent">ويكبر</span></h2>
+      <div class="cards c3 reveal" style="--d:.14s">
+        <div class="card stat-card">
+          <div class="stat-num num">$<span data-count="10.9" data-decimals="1">0</span>T</div>
+          <p>مساهمة السفر والسياحة في الاقتصاد العالمي <span class="num">2024</span></p>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num num">$<span data-count="128">0</span>B</div>
+          <p>مبيعات وكالات السفر السنوية في أمريكا وحدها <span class="num">2025</span></p>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num num">$<span data-count="165">0</span>B</div>
+          <p>مبيعات سنوية متوقعة لوكالات السفر بحلول <span class="num">2028</span></p>
+        </div>
+      </div>
+      <p class="source-note reveal" style="--d:.22s"><strong>المصادر:</strong> مجلس السفر والسياحة العالمي <span class="ltr">WTTC</span>، وجمعية مستشاري السفر الأمريكية <span class="ltr">ASTA</span>. أرقام سوق عامة، دون وعود دخل.</p>
+    </div>
+  </section>
+
+  <!-- 12 · simplicity -->
+  <section class="slide" data-title="قوة المشروع في بساطته" data-section="السوق">
+    <div class="slide-inner">
+      <span class="kicker reveal">لماذا ينجح؟</span>
+      <h2 class="reveal" style="--d:.06s">قوة المشروع في <span class="accent">بساطته</span></h2>
+      <div class="cards c3 reveal" style="--d:.14s">
+        <div class="card">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+          <h3>طلب لا يتوقف</h3><p>الناس تسافر دائمًا، والطلب على السفر لا يتوقف.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
+          <h3>بداية خفيفة</h3><p>دون مكتب أو بنية ثقيلة تثقل انطلاقك.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5V8Z"/><path d="M14 6v2M14 11v2M14 16v2" stroke-dasharray="1 3"/></svg></div>
+          <h3>خدمة يومية</h3><p>يحتاجها الناس كل يوم: تذكرة، رحلة، وجهة.</p>
+        </div>
+      </div>
+      <p class="big-quote reveal" style="--d:.22s">مشروع يُبنى بالعلاقات والثقة… <span class="accent">ويكبر مع كل عميل راضٍ.</span></p>
+    </div>
+  </section>
+
+  <!-- 13 · feasibility intro -->
+  <section class="slide" data-title="دراسة جدوى بأرقام واضحة" data-section="دراسة الجدوى">
+    <div class="slide-inner">
+      <span class="kicker reveal">دراسة الجدوى</span>
+      <h2 class="reveal" style="--d:.06s">دراسة جدوى <span class="accent">بأرقام واضحة</span></h2>
+      <p class="lead reveal" style="--d:.12s">حاسبتان حيتان أمامك: حرّك الأرقام بنفسك وشاهد النتيجة لحظيًا. <strong>قيمة تُشارك بين المساهمين في النجاح.</strong></p>
+      <div class="cards c2 reveal" style="--d:.2s">
+        <button class="card door" type="button" data-goto="13">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5V8Z"/></svg></div>
+          <h3>دراسة جدوى التذاكر</h3>
+          <p>عدد التذاكر × متوسط الربح في التذكرة الواحدة.</p>
+          <span class="go">افتح الحاسبة <span aria-hidden="true">←</span></span>
+        </button>
+        <button class="card door" type="button" data-goto="14">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5L10 9.5Z" fill="currentColor" stroke="none"/></svg></div>
+          <h3>دراسة جدوى الفعاليات</h3>
+          <p>الحضور وسعر التذكرة، وكيف تُقرأ الأرقام حتى نقطة التعادل.</p>
+          <span class="go">افتح الحاسبة <span aria-hidden="true">←</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · ticket calculator -->
+  <section class="slide" data-title="دراسة جدوى التذاكر — حاسبة حية" data-section="دراسة الجدوى">
+    <div class="slide-inner">
+      <span class="kicker reveal">دراسة جدوى التذاكر</span>
+      <h2 class="reveal" style="--d:.05s">دراسة جدوى التذاكر</h2>
+      <div class="calc reveal" style="--d:.12s" id="ticketCalc">
+        <div class="calc-focus">
+          <span class="focus-label">إجمالي الربح</span>
+          <span class="focus-value num ltr" id="ticketTotal">$10,000</span>
+          <span class="focus-eq num" id="ticketEq"></span>
+        </div>
+        <div class="controls">
+          <div class="control">
+            <div class="control-head">
+              <label for="ticketCountRange">عدد التذاكر</label>
+              <span class="value-box"><input id="ticketCountNum" type="number" min="0" max="5000" step="10" value="500" inputmode="numeric" aria-label="عدد التذاكر"></span>
+            </div>
+            <input id="ticketCountRange" type="range" min="0" max="2000" step="10" value="500" aria-label="عدد التذاكر">
+            <div class="preset-row" id="ticketPresets">
+              <span class="preset-label">جرّب:</span>
+              <button class="chip num" type="button" data-tickets="100">100</button>
+              <button class="chip num" type="button" data-tickets="300">300</button>
+              <button class="chip num" type="button" data-tickets="500">500</button>
+              <button class="chip num" type="button" data-tickets="1000">1,000</button>
+            </div>
+          </div>
+          <div class="control">
+            <div class="control-head">
+              <label for="ticketProfitRange">متوسط الربح في التذكرة</label>
+              <span class="value-box"><input id="ticketProfitNum" type="number" min="0" max="500" step="1" value="20" inputmode="numeric" aria-label="متوسط الربح في التذكرة بالدولار"><span class="ltr">$</span></span>
+            </div>
+            <input id="ticketProfitRange" type="range" min="0" max="100" step="1" value="20" aria-label="متوسط الربح في التذكرة">
+            <p class="source-note" style="margin:0">الافتراض في الدراسة: متوسط ربح <strong class="num">20$</strong> في التذكرة الواحدة — حرّكه وجرّب سيناريوهاتك.</p>
+          </div>
+        </div>
+        <div class="bar-rows" id="ticketRows" aria-label="جدول التذاكر الحي"></div>
+        <p class="disclaimer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.8v.2"/></svg>
+          <span>أرقام توضيحية دون وعود: تعتمد على عدد التذاكر الفعلي ومتوسط الربح المحقق، والنتائج تعتمد على الجهد والنتائج.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 · event gross -->
+  <section class="slide" data-title="دراسة جدوى الفعاليات — حاسبة حية" data-section="دراسة الجدوى">
+    <div class="slide-inner">
+      <span class="kicker reveal">دراسة جدوى الفعاليات</span>
+      <h2 class="reveal" style="--d:.05s">دراسة جدوى الفعاليات</h2>
+      <div class="event-calc reveal" style="--d:.12s" data-variant="gross"></div>
+    </div>
+  </section>
+
+  <!-- 16 · reading the numbers -->
+  <section class="slide" data-title="كيف تُقرأ الأرقام؟" data-section="دراسة الجدوى">
+    <div class="slide-inner">
+      <span class="kicker reveal">دراسة جدوى الفعاليات</span>
+      <h2 class="reveal" style="--d:.05s">كيف <span class="accent">تُقرأ الأرقام؟</span></h2>
+      <div class="event-calc reveal" style="--d:.12s" data-variant="breakdown"></div>
+    </div>
+  </section>
+
+  <!-- 17 · attendance scaling -->
+  <section class="slide" data-title="كلما كبر الحضور، كبر الصافي" data-section="دراسة الجدوى">
+    <div class="slide-inner">
+      <span class="kicker reveal">دراسة جدوى الفعاليات</span>
+      <h2 class="reveal" style="--d:.05s">كلما كبر الحضور، <span class="accent">كبر الصافي</span></h2>
+      <div class="event-calc reveal" style="--d:.12s" data-variant="attendees"></div>
+    </div>
+  </section>
+
+  <!-- 18 · price scaling -->
+  <section class="slide" data-title="سعر التذكرة يحرّك الجدوى" data-section="دراسة الجدوى">
+    <div class="slide-inner">
+      <span class="kicker reveal">دراسة جدوى الفعاليات</span>
+      <h2 class="reveal" style="--d:.05s">سعر التذكرة <span class="accent">يحرّك الجدوى</span></h2>
+      <div class="event-calc reveal" style="--d:.12s" data-variant="price"></div>
+    </div>
+  </section>
+
+  <!-- 19 · break-even -->
+  <section class="slide" data-title="نقطة التعادل" data-section="دراسة الجدوى">
+    <div class="slide-inner">
+      <span class="kicker reveal">دراسة جدوى الفعاليات</span>
+      <h2 class="reveal" style="--d:.05s">نقطة <span class="accent">التعادل</span></h2>
+      <div class="event-calc reveal" style="--d:.12s" data-variant="breakeven"></div>
+    </div>
+  </section>
+
+  <!-- 20 · assumptions -->
+  <section class="slide" data-title="افتراضات واضحة، دون وعود" data-section="الشفافية">
+    <div class="slide-inner">
+      <span class="kicker reveal">الشفافية</span>
+      <h2 class="reveal" style="--d:.06s">افتراضات واضحة، <span class="accent">دون وعود</span></h2>
+      <p class="lead reveal" style="--d:.12s">الأرقام توضيحية، وتعتمد على:</p>
+      <div class="assump-list reveal" style="--d:.2s">
+        <div class="assump">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5M16 5.6a3.5 3.5 0 0 1 0 5.9M18.5 14.9c1.8.8 3 2.5 3 5.1"/></svg>
+          <p><strong>الحضور الفعلي</strong> لكل فعالية، لا الحضور المفترض في الدراسة.</p>
+        </div>
+        <div class="assump">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5V8Z"/></svg>
+          <p><strong>السعر والـ<span class="ltr">PV</span> المعتمدين</strong> رسميًا وقت تنفيذ الفعالية.</p>
+        </div>
+        <div class="assump">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+          <p><strong>تكاليف تشغيل</strong> كل فعالية على حدة، وتختلف من فعالية لأخرى.</p>
+        </div>
+        <div class="assump">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7L12 3Z"/></svg>
+          <p><strong>الجهد والنتائج</strong> — النتائج تعتمد على جهدك وما تحققه فعليًا.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21 · closing -->
+  <section class="slide" data-title="ريادة أعمال تُبنى بالمشاركة" data-section="الختام">
+    <div class="slide-inner closing">
+      <div class="cover-logo reveal" style="font-size:clamp(2.6rem,9vw,5.6rem)"><b>iCARE</b><span class="net">NET</span></div>
+      <div class="cover-line reveal" style="--d:.1s"></div>
+      <p class="cover-sub reveal" style="--d:.18s">ريادة أعمال تُبنى بالمشاركة،<br/><span class="accent">وتثمر للجميع</span></p>
+      <p class="hint reveal" style="--d:.3s">شكرًا لحضوركم</p>
+    </div>
+  </section>
+
+  <!-- nav -->
+  <nav class="navbar" aria-label="التنقل بين الشرائح">
+    <button class="nav-btn prev" id="prevBtn" type="button" aria-label="الشريحة السابقة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      <span class="btn-text">السابق</span>
+    </button>
+    <div class="counter num" id="counter" aria-live="polite"><b>1</b> / 21</div>
+    <div class="spacer"></div>
+    <button class="nav-btn icon-only" id="overviewBtn" type="button" aria-label="النظرة العامة على الشرائح" title="نظرة عامة (O)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>
+      <span class="btn-text">الشرائح</span>
+    </button>
+    <button class="nav-btn icon-only" id="fullscreenBtn" type="button" aria-label="ملء الشاشة" title="ملء الشاشة (F)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <span class="btn-text">ملء الشاشة</span>
+    </button>
+    <button class="nav-btn primary" id="nextBtn" type="button" aria-label="الشريحة التالية">
+      <span class="btn-text">التالي</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+  </nav>
+
+  <!-- overview -->
+  <div class="overview" id="overview" role="dialog" aria-modal="true" aria-label="النظرة العامة على الشرائح">
+    <div class="overview-head">
+      <h2>كل الشرائح</h2>
+      <button class="nav-btn" id="overviewClose" type="button" aria-label="إغلاق النظرة العامة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <span class="btn-text">إغلاق</span>
+      </button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length;
+  var current = 0;
+  var deck = document.getElementById("deck");
+  var progressFill = document.getElementById("progressFill");
+  var counter = document.getElementById("counter");
+  var sectionTag = document.getElementById("sectionTag");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var overview = document.getElementById("overview");
+  var overviewGrid = document.getElementById("overviewGrid");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function fmt(n){
+    var rounded = Math.round(n * 100) / 100;
+    return rounded.toLocaleString("en-US", {minimumFractionDigits:0, maximumFractionDigits:2});
+  }
+  function money(n){ return "$" + fmt(n); }
+  function signedMoney(n){ return (n < 0 ? "-$" : "+$") + fmt(Math.abs(n)); }
+
+  /* ---------- count-ups ---------- */
+  function countUp(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    function render(v){
+      el.textContent = v.toLocaleString("en-US",{minimumFractionDigits:decimals, maximumFractionDigits:decimals}) + suffix;
+    }
+    if (reduced){ render(target); return; }
+    render(0);
+    var start = null, dur = target >= 10000 ? 2800 : 1100;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      render(target * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- navigation ---------- */
+  function goTo(index, dir){
+    index = Math.max(0, Math.min(total - 1, index));
+    var direction = dir || (index > current ? 1 : -1);
+    deck.style.setProperty("--enter-x", direction > 0 ? "-46px" : "46px");
+    slides[current].classList.remove("active");
+    current = index;
+    var slide = slides[current];
+    slide.scrollTop = 0;
+    slide.classList.add("active");
+    progressFill.style.width = ((current + 1) / total * 100) + "%";
+    counter.innerHTML = "<b>" + (current + 1) + "</b> / " + total;
+    sectionTag.textContent = slide.getAttribute("data-section") || "";
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    Array.prototype.forEach.call(overviewGrid.children, function(card, i){
+      card.classList.toggle("current", i === current);
+    });
+    Array.prototype.forEach.call(slide.querySelectorAll("[data-count]"), countUp);
+    try { history.replaceState(null, "", "#" + (current + 1)); } catch(e){}
+  }
+  function next(){ if (current < total - 1) goTo(current + 1, 1); }
+  function prev(){ if (current > 0) goTo(current - 1, -1); }
+
+  prevBtn.addEventListener("click", function(){ prev(); prevBtn.blur(); });
+  nextBtn.addEventListener("click", function(){ next(); nextBtn.blur(); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function(btn){
+    btn.addEventListener("click", function(){ goTo(parseInt(btn.getAttribute("data-goto"), 10), 1); btn.blur(); });
+  });
+
+  /* overview */
+  slides.forEach(function(slide, i){
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "ov-card";
+    card.innerHTML = '<span class="ov-num num">' + (i + 1) + ' / ' + total + '</span>' +
+                     '<span class="ov-title"></span>';
+    card.querySelector(".ov-title").textContent = slide.getAttribute("data-title");
+    card.addEventListener("click", function(){ closeOverview(); goTo(i); });
+    overviewGrid.appendChild(card);
+  });
+  function openOverview(){ overview.classList.add("open"); }
+  function closeOverview(){ overview.classList.remove("open"); }
+  document.getElementById("overviewBtn").addEventListener("click", function(){ openOverview(); this.blur(); });
+  document.getElementById("overviewClose").addEventListener("click", function(){ closeOverview(); this.blur(); });
+
+  /* fullscreen */
+  function toggleFullscreen(){
+    if (document.fullscreenElement){
+      if (document.exitFullscreen) document.exitFullscreen();
+    } else if (document.documentElement.requestFullscreen){
+      var p = document.documentElement.requestFullscreen();
+      if (p && p.catch) p.catch(function(){});
+    }
+  }
+  document.getElementById("fullscreenBtn").addEventListener("click", function(){ toggleFullscreen(); this.blur(); });
+
+  /* keyboard — RTL: ArrowLeft advances, ArrowRight goes back */
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){ closeOverview(); return; }
+    if (overview.classList.contains("open")) return;
+    var t = e.target;
+    if (t && t.closest && t.closest("input, textarea, select")) return;
+    if (e.key === "ArrowLeft" || e.key === "ArrowDown" || e.key === "PageDown"){ e.preventDefault(); next(); }
+    else if (e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "PageUp"){ e.preventDefault(); prev(); }
+    else if (e.key === " "){ e.preventDefault(); next(); }
+    else if (e.key === "Home"){ e.preventDefault(); goTo(0, -1); }
+    else if (e.key === "End"){ e.preventDefault(); goTo(total - 1, 1); }
+    else if (e.key === "o" || e.key === "O"){ openOverview(); }
+    else if (e.key === "f" || e.key === "F"){ toggleFullscreen(); }
+  });
+
+  /* touch swipe — RTL: swipe right advances. Ignore gestures starting on controls. */
+  var touchX = null, touchY = null;
+  deck.addEventListener("touchstart", function(e){
+    if (overview.classList.contains("open")){ touchX = null; return; }
+    if (e.target.closest && e.target.closest("input, button, a, select, textarea, .navbar")){ touchX = null; return; }
+    var t = e.changedTouches[0];
+    touchX = t.clientX; touchY = t.clientY;
+  }, {passive:true});
+  deck.addEventListener("touchend", function(e){
+    if (touchX === null) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - touchX, dy = t.clientY - touchY;
+    touchX = null;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      if (dx > 0) next(); else prev();
+    }
+  }, {passive:true});
+
+  /* range fill painting */
+  function paintRange(range){
+    var min = parseFloat(range.min), max = parseFloat(range.max), val = parseFloat(range.value);
+    var pct = max > min ? ((val - min) / (max - min) * 100) : 0;
+    range.style.setProperty("--fill", pct + "%");
+  }
+  function paintAllRanges(){
+    Array.prototype.forEach.call(document.querySelectorAll('input[type="range"]'), paintRange);
+  }
+
+  /* ================= ticket calculator ================= */
+  var ticket = { count: 500, profit: 20 };
+  var tCountRange = document.getElementById("ticketCountRange");
+  var tCountNum = document.getElementById("ticketCountNum");
+  var tProfitRange = document.getElementById("ticketProfitRange");
+  var tProfitNum = document.getElementById("ticketProfitNum");
+  var tTotal = document.getElementById("ticketTotal");
+  var tEq = document.getElementById("ticketEq");
+  var tRows = document.getElementById("ticketRows");
+  var ticketPresets = [100, 300, 500, 1000];
+  var ticketRowEls = ticketPresets.map(function(n){
+    var row = document.createElement("button");
+    row.type = "button";
+    row.className = "bar-row";
+    row.setAttribute("aria-label", n + " تذكرة");
+    row.innerHTML = '<span class="b-label num">' + fmt(n) + ' تذكرة</span>' +
+      '<span class="bar-track"><span class="bar-fill"></span></span>' +
+      '<span class="b-value num ltr"></span>';
+    row.addEventListener("click", function(){ ticket.count = n; updateTicket(); row.blur(); });
+    tRows.appendChild(row);
+    return { n:n, row:row, fill:row.querySelector(".bar-fill"), value:row.querySelector(".b-value") };
+  });
+
+  function updateTicket(){
+    ticket.count = Math.max(0, ticket.count || 0);
+    ticket.profit = Math.max(0, ticket.profit || 0);
+    var totalProfit = ticket.count * ticket.profit;
+    tTotal.textContent = money(totalProfit);
+    tEq.textContent = fmt(ticket.count) + " تذكرة × " + fmt(ticket.profit) + "$";
+    if (document.activeElement !== tCountNum) tCountNum.value = ticket.count;
+    if (document.activeElement !== tProfitNum) tProfitNum.value = ticket.profit;
+    tCountRange.value = Math.min(ticket.count, parseFloat(tCountRange.max));
+    tProfitRange.value = Math.min(ticket.profit, parseFloat(tProfitRange.max));
+    paintRange(tCountRange); paintRange(tProfitRange);
+    Array.prototype.forEach.call(document.querySelectorAll("#ticketPresets .chip"), function(chip){
+      chip.classList.toggle("active", parseInt(chip.getAttribute("data-tickets"), 10) === ticket.count);
+    });
+    var maxRow = Math.max.apply(null, ticketPresets) * ticket.profit;
+    ticketRowEls.forEach(function(r){
+      var v = r.n * ticket.profit;
+      r.value.textContent = money(v);
+      r.fill.style.width = (maxRow > 0 ? (v / maxRow * 100) : 0) + "%";
+      r.row.classList.toggle("active", r.n === ticket.count);
+    });
+  }
+  tCountRange.addEventListener("input", function(){ ticket.count = parseFloat(this.value); updateTicket(); });
+  tProfitRange.addEventListener("input", function(){ ticket.profit = parseFloat(this.value); updateTicket(); });
+  tCountNum.addEventListener("input", function(){ ticket.count = parseFloat(this.value) || 0; updateTicket(); });
+  tProfitNum.addEventListener("input", function(){ ticket.profit = parseFloat(this.value) || 0; updateTicket(); });
+  Array.prototype.forEach.call(document.querySelectorAll("#ticketPresets .chip"), function(chip){
+    chip.addEventListener("click", function(){
+      ticket.count = parseInt(chip.getAttribute("data-tickets"), 10);
+      updateTicket(); chip.blur();
+    });
+  });
+
+  /* ================= event calculator (shared state, 5 slide variants) ================= */
+  var ev = { attendees: 1000, price: 10, ops: 2700 };
+  var attendeePresets = [100, 300, 500, 1000];
+  var pricePresets = [5, 10, 20, 30];
+  var disclaimerHTML =
+    '<p class="disclaimer">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.8v.2"/></svg>' +
+    '<span>افتراضات واضحة، دون وعود: تذكرة <span class="ltr">PV</span> بقيمة 50% من سعر التذكرة، ورسوم منصة 5%. الأرقام توضيحية تعتمد على الحضور الفعلي والسعر والـ<span class="ltr">PV</span> المعتمدين وتكاليف تشغيل كل فعالية، والنتائج تعتمد على الجهد والنتائج.</span></p>';
+
+  function chipsHTML(kind, values, suffix){
+    return '<div class="preset-row"><span class="preset-label">جرّب:</span>' +
+      values.map(function(v){
+        return '<button class="chip num" type="button" data-' + kind + '="' + v + '">' + fmt(v) + (suffix || "") + '</button>';
+      }).join("") + '</div>';
+  }
+
+  function focusHTML(variant){
+    if (variant === "gross") return '<span class="focus-label">إجمالي مبيعات التذاكر</span>' +
+      '<span class="focus-value num ltr" data-out="gross"></span>' +
+      '<span class="focus-eq num" data-out="grossEq"></span>';
+    if (variant === "breakdown") return '<span class="focus-label">صافي المنظم قبل التشغيل</span>' +
+      '<span class="focus-value num ltr" data-out="netBefore"></span>' +
+      '<span class="focus-eq">من إجمالي <span class="num ltr" data-out="gross"></span></span>';
+    if (variant === "attendees") return '<span class="focus-label">صافي المنظم قبل التشغيل</span>' +
+      '<span class="focus-value num ltr" data-out="netBefore"></span>' +
+      '<span class="focus-eq num" data-out="attEq"></span>';
+    if (variant === "price") return '<span class="focus-label">صافي المنظم قبل التشغيل</span>' +
+      '<span class="focus-value num ltr" data-out="netBefore"></span>' +
+      '<span class="focus-eq num" data-out="priceEq"></span>';
+    return '<span class="focus-label">حاضرًا لتغطية تكاليف التشغيل</span>' +
+      '<span class="focus-value num" data-out="breakeven"></span>' +
+      '<span class="focus-eq num" data-out="beEq"></span>';
+  }
+
+  function extraHTML(variant){
+    if (variant === "breakdown") return '' +
+      '<div><div class="stack-bar" aria-hidden="true">' +
+        '<div class="seg-fee" style="width:5%"></div>' +
+        '<div class="seg-pv" style="width:50%">PV 50%</div>' +
+        '<div class="seg-net" style="width:45%">الصافي 45%</div>' +
+      '</div>' +
+      '<div class="legend" style="margin-top:10px">' +
+        '<span><i style="background:#54402e"></i>رسوم منصة 5%</span>' +
+        '<span><i style="background:var(--amber)"></i>قيمة PV تُشارك بين المساهمين</span>' +
+        '<span><i style="background:var(--orange)"></i>صافي المنظم قبل التشغيل</span>' +
+      '</div></div>';
+    if (variant === "attendees") return '<div class="bar-rows" data-bars="attendees"></div>';
+    if (variant === "price") return '<div class="bar-rows" data-bars="price"></div>';
+    if (variant === "breakeven") return '' +
+      '<div><div class="gauge" aria-hidden="true"><i data-out="gaugeFill"></i></div>' +
+      '<p class="gauge-note" style="margin:10px 0 0" data-out="gaugeNote"></p></div>';
+    return '';
+  }
+
+  function buildEventCalc(root){
+    var variant = root.getAttribute("data-variant");
+    root.innerHTML =
+    '<div class="calc">' +
+      '<div class="calc-focus">' + focusHTML(variant) + '</div>' +
+      extraHTML(variant) +
+      '<div class="controls">' +
+        '<div class="control">' +
+          '<div class="control-head"><label>عدد الحضور</label>' +
+            '<span class="value-box"><input type="number" min="0" max="10000" step="10" inputmode="numeric" data-in="attendeesNum" aria-label="عدد الحضور"></span></div>' +
+          '<input type="range" min="0" max="2000" step="10" data-in="attendeesRange" aria-label="عدد الحضور">' +
+          chipsHTML("att", attendeePresets, "") +
+        '</div>' +
+        '<div class="control">' +
+          '<div class="control-head"><label>سعر التذكرة</label>' +
+            '<span class="value-box"><input type="number" min="0" max="500" step="1" inputmode="numeric" data-in="priceNum" aria-label="سعر التذكرة بالدولار"><span class="ltr">$</span></span></div>' +
+          '<input type="range" min="1" max="50" step="1" data-in="priceRange" aria-label="سعر التذكرة">' +
+          chipsHTML("price", pricePresets, "$") +
+        '</div>' +
+      '</div>' +
+      '<div class="outputs">' +
+        '<div class="output"><div class="o-label">إجمالي المبيعات</div><div class="o-value num ltr" data-out="gross"></div></div>' +
+        '<div class="output"><div class="o-label">رسوم منصة 5%</div><div class="o-value num ltr" data-out="fee"></div></div>' +
+        '<div class="output"><div class="o-label">قيمة PV تُشارك بين المساهمين</div><div class="o-value num ltr" data-out="pv"></div></div>' +
+        '<div class="output hl"><div class="o-label">صافي المنظم قبل التشغيل</div><div class="o-value num ltr" data-out="netBefore"></div></div>' +
+        '<div class="output"><div class="o-label">تكاليف تشغيل افتراضية</div>' +
+          '<span class="value-box" style="margin-top:4px"><input type="number" min="0" max="100000" step="100" inputmode="numeric" data-in="opsNum" aria-label="تكاليف التشغيل بالدولار"><span class="ltr">$</span></span></div>' +
+        '<div class="output"><div class="o-label">الصافي بعد التشغيل</div><div class="o-value num ltr" data-out="netAfter"></div></div>' +
+      '</div>' +
+      disclaimerHTML +
+    '</div>';
+
+    /* bar rows */
+    var barsBox = root.querySelector("[data-bars]");
+    if (barsBox){
+      var kind = barsBox.getAttribute("data-bars");
+      var values = kind === "attendees" ? attendeePresets : pricePresets;
+      values.forEach(function(v){
+        var row = document.createElement("button");
+        row.type = "button";
+        row.className = "bar-row";
+        row.setAttribute("data-bar-value", v);
+        row.innerHTML = '<span class="b-label num">' +
+            (kind === "attendees" ? fmt(v) + " حاضر" : "تذكرة " + fmt(v) + "$") + '</span>' +
+          '<span class="bar-track"><span class="bar-fill"></span></span>' +
+          '<span class="b-value num ltr"></span>';
+        row.addEventListener("click", function(){
+          if (kind === "attendees") ev.attendees = v; else ev.price = v;
+          updateEvent(); row.blur();
+        });
+        barsBox.appendChild(row);
+      });
+    }
+
+    /* wire inputs */
+    function bind(selector, apply){
+      var el = root.querySelector(selector);
+      if (el) el.addEventListener("input", function(){ apply(parseFloat(el.value) || 0); updateEvent(); });
+    }
+    bind('[data-in="attendeesRange"]', function(v){ ev.attendees = v; });
+    bind('[data-in="attendeesNum"]', function(v){ ev.attendees = v; });
+    bind('[data-in="priceRange"]', function(v){ ev.price = v; });
+    bind('[data-in="priceNum"]', function(v){ ev.price = v; });
+    bind('[data-in="opsNum"]', function(v){ ev.ops = v; });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-att]"), function(chip){
+      chip.addEventListener("click", function(){ ev.attendees = parseFloat(chip.getAttribute("data-att")); updateEvent(); chip.blur(); });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-price]"), function(chip){
+      chip.addEventListener("click", function(){ ev.price = parseFloat(chip.getAttribute("data-price")); updateEvent(); chip.blur(); });
+    });
+  }
+
+  var eventRoots = Array.prototype.slice.call(document.querySelectorAll(".event-calc"));
+  eventRoots.forEach(buildEventCalc);
+
+  function computeEvent(attendees, price, ops){
+    var gross = attendees * price;
+    var fee = gross * 0.05;
+    var pv = gross * 0.50;
+    var netBefore = gross - fee - pv;
+    var netAfter = netBefore - ops;
+    var perAttendee = price * 0.45;
+    var breakeven = perAttendee > 0 ? Math.ceil(ops / perAttendee) : null;
+    return { gross:gross, fee:fee, pv:pv, netBefore:netBefore, netAfter:netAfter, breakeven:breakeven };
+  }
+
+  function setOut(root, name, text){
+    Array.prototype.forEach.call(root.querySelectorAll('[data-out="' + name + '"]'), function(el){
+      el.textContent = text;
+    });
+  }
+
+  function updateEvent(){
+    ev.attendees = Math.max(0, ev.attendees || 0);
+    ev.price = Math.max(0, ev.price || 0);
+    ev.ops = Math.max(0, ev.ops || 0);
+    var r = computeEvent(ev.attendees, ev.price, ev.ops);
+
+    eventRoots.forEach(function(root){
+      /* sync inputs */
+      var attRange = root.querySelector('[data-in="attendeesRange"]');
+      var attNum = root.querySelector('[data-in="attendeesNum"]');
+      var priceRange = root.querySelector('[data-in="priceRange"]');
+      var priceNum = root.querySelector('[data-in="priceNum"]');
+      var opsNum = root.querySelector('[data-in="opsNum"]');
+      attRange.value = Math.min(ev.attendees, parseFloat(attRange.max));
+      priceRange.value = Math.max(parseFloat(priceRange.min), Math.min(ev.price, parseFloat(priceRange.max)));
+      if (document.activeElement !== attNum) attNum.value = ev.attendees;
+      if (document.activeElement !== priceNum) priceNum.value = ev.price;
+      if (document.activeElement !== opsNum) opsNum.value = ev.ops;
+      paintRange(attRange); paintRange(priceRange);
+      Array.prototype.forEach.call(root.querySelectorAll("[data-att]"), function(chip){
+        chip.classList.toggle("active", parseFloat(chip.getAttribute("data-att")) === ev.attendees);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll("[data-price]"), function(chip){
+        chip.classList.toggle("active", parseFloat(chip.getAttribute("data-price")) === ev.price);
+      });
+
+      /* outputs */
+      setOut(root, "gross", money(r.gross));
+      setOut(root, "fee", money(r.fee));
+      setOut(root, "pv", fmt(r.pv) + " PV");
+      setOut(root, "netBefore", money(r.netBefore));
+      setOut(root, "grossEq", fmt(ev.price) + "$ × " + fmt(ev.attendees) + " حاضر");
+      setOut(root, "attEq", "عند " + fmt(ev.attendees) + " حاضر · تذكرة " + fmt(ev.price) + "$");
+      setOut(root, "priceEq", "تذكرة " + fmt(ev.price) + "$ · عند " + fmt(ev.attendees) + " حاضر");
+      setOut(root, "breakeven", r.breakeven === null ? "—" : fmt(r.breakeven));
+      setOut(root, "beEq", "بتذكرة " + fmt(ev.price) + "$ تغطي " + money(ev.ops) + " تشغيل");
+      Array.prototype.forEach.call(root.querySelectorAll('[data-out="netAfter"]'), function(el){
+        el.textContent = signedMoney(r.netAfter);
+        el.classList.toggle("pos", r.netAfter > 0);
+        el.classList.toggle("neg", r.netAfter < 0);
+      });
+
+      /* bars */
+      var barsBox = root.querySelector("[data-bars]");
+      if (barsBox){
+        var kind = barsBox.getAttribute("data-bars");
+        var values = kind === "attendees" ? attendeePresets : pricePresets;
+        var nets = values.map(function(v){
+          return kind === "attendees"
+            ? computeEvent(v, ev.price, 0).netBefore
+            : computeEvent(ev.attendees, v, 0).netBefore;
+        });
+        var maxNet = Math.max.apply(null, nets.concat([0]));
+        Array.prototype.forEach.call(barsBox.children, function(row, i){
+          row.querySelector(".b-value").textContent = money(nets[i]);
+          row.querySelector(".bar-fill").style.width = (maxNet > 0 ? nets[i] / maxNet * 100 : 0) + "%";
+          var v = parseFloat(row.getAttribute("data-bar-value"));
+          row.classList.toggle("active", kind === "attendees" ? v === ev.attendees : v === ev.price);
+        });
+      }
+
+      /* break-even gauge */
+      var gaugeFill = root.querySelector('[data-out="gaugeFill"]');
+      if (gaugeFill){
+        var pct = r.breakeven ? Math.min(ev.attendees / r.breakeven * 100, 100) : 100;
+        gaugeFill.style.width = pct + "%";
+        var note = root.querySelector('[data-out="gaugeNote"]');
+        if (r.breakeven === null){
+          note.textContent = "حدّد سعر تذكرة أكبر من صفر لحساب نقطة التعادل.";
+        } else if (ev.attendees >= r.breakeven){
+          note.innerHTML = "عند <strong>" + fmt(ev.attendees) + " حاضر</strong>: الصافي بعد التشغيل " +
+            '<strong class="num ltr">' + signedMoney(r.netAfter) + "</strong> — فوق نقطة التعادل.";
+        } else {
+          note.innerHTML = "عند <strong>" + fmt(ev.attendees) + " حاضر</strong> ينقصك <strong>" +
+            fmt(r.breakeven - ev.attendees) + " حاضر</strong> للوصول إلى نقطة التعادل.";
+        }
+      }
+    });
+  }
+
+  /* ---------- init ---------- */
+  updateTicket();
+  updateEvent();
+  paintAllRanges();
+  var startIndex = 0;
+  var hashNum = parseInt((location.hash || "").replace("#", ""), 10);
+  if (hashNum >= 1 && hashNum <= total) startIndex = hashNum - 1;
+  slides.forEach(function(s){ s.classList.remove("active"); });
+  current = startIndex;
+  goTo(startIndex, 1);
+})();
+</script>
+</body>
+</html>
